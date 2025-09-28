@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Form</title>
+<style>
+  /* Full Page Center */
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* Form Box */
+  .form-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    background: #69c81651;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.8s ease-in-out;
+  }
+
+  /* Heading */
+  .form-container h4 {
+    margin-bottom: 25px;
+    font-weight: 700;
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+  }
+
+  /* Form Groups */
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  /* Labels */
+  label {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 6px;
+    display: block;
+    color: #444;
+  }
+
+  /* Inputs & Select */
+  input.form-control,
+  select.form-control {
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+  }
+
+  input.form-control:focus,
+  select.form-control:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 8px rgba(108, 99, 255, 0.4);
+  }
+
+  /* Radio Buttons Row */
+  .radio-group {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .form-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .form-check-input {
+    transform: scale(1.2);
+  }
+
+  .form-check-label {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  /* Submit Button */
+  button[type="submit"] {
+    background: #6c63ff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    width: 100%;
+    transition: 0.3s;
+    color: white;
+  }
+
+  button[type="submit"]:hover {
+    background: #574bff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(87, 75, 255, 0.3);
+  }
+
+  /* Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive Tweaks */
+  @media (max-width: 600px) {
+    .form-container {
+      padding: 20px;
+    }
+
+    .form-container h4 {
+      font-size: 20px;
+    }
+
+    button[type="submit"] {
+      font-size: 16px;
+      padding: 12px;
+    }
+  }
+</style>
+  </head>
+  <body class="bg-light">
+    <div class="container">
+      <div class="form-container">
+        <h4 class="text-center mb-4">Attendance Submission</h4>
+        <form 
+          id="submit-to-google-sheet" 
+          method="post" 
+          action="https://script.google.com/macros/s/AKfycbwVP5W7XFQESLl1fR0wgUmsDKToyzXOgSVCUZzAtPAJ669CHcwajoun4tcXXtVThqgL0Q/exec"
+          name="HTML FORM"
+        >
+          <div class="form-group">
+            <label for="name">Name:</label>
+            <input
+              class="form-control"
+              type="text"
+              name="name"
+              id="name"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="day">Day:</label>
+            <select class="form-control" name="day" id="day" required>
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Status:</label>
+            <div class="radio-group">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="status"
+                  id="present"
+                  value="Present"
+                  required
+                />
+                <label class="form-check-label" for="present">Present</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="status"
+                  id="absent"
+                  value="Absent"
+                />
+                <label class="form-check-label" for="absent">Absent</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Submit
+          </button>
+        </form>
+      </div>
+    </div>
+    <script src="Html.js"></script>
+  </body>
+</html>
